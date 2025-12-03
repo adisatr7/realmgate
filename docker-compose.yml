@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "6969:6969"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: bun run dev -- --host --port 6969
